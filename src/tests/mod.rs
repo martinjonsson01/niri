@@ -10,7 +10,10 @@ mod binds;
 mod floating;
 mod fullscreen;
 mod layer_shell;
+mod raw;
 mod remove_output;
+#[cfg(feature = "xx-session-management")]
+mod session;
 mod transactions;
 mod virtual_pointer;
 mod window_opening;
