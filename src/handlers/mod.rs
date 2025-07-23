@@ -86,7 +86,7 @@ use crate::protocols::screencopy::{Screencopy, ScreencopyHandler, ScreencopyMana
 #[cfg(feature = "xx-session-management")]
 use crate::protocols::xx_session_management::{SessionManagementHandler, SessionManagerState};
 use crate::utils::{output_size, send_scale_transform};
-use crate::window::Unmapped;
+use crate::window::{Mapped, Unmapped};
 
 pub const XDG_ACTIVATION_TOKEN_TIMEOUT: Duration = Duration::from_secs(10);
 
@@ -673,6 +673,13 @@ impl SessionManagementHandler for State {
 
     fn unmapped_windows(&mut self) -> &mut HashMap<WlSurface, Unmapped> {
         &mut self.niri.unmapped_windows
+    }
+
+    fn find_mapped_window(&mut self, surface: &WlSurface) -> Option<&Mapped> {
+        self.niri
+            .layout
+            .find_window_and_output(surface)
+            .map(|(mapped, _)| mapped)
     }
 }
 
