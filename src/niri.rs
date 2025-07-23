@@ -166,6 +166,8 @@ use crate::protocols::gamma_control::GammaControlManagerState;
 use crate::protocols::mutter_x11_interop::MutterX11InteropManagerState;
 use crate::protocols::output_management::OutputManagementManagerState;
 use crate::protocols::screencopy::{Screencopy, ScreencopyManagerState};
+#[cfg(feature = "xx-session-management")]
+use crate::protocols::xx_session_management::SessionManagerState;
 use crate::render_helpers::blur::BlurOptions;
 use crate::render_helpers::debug::push_opaque_regions;
 use crate::render_helpers::primary_gpu_texture::PrimaryGpuTextureRenderElement;
@@ -325,6 +327,8 @@ pub struct Niri {
     pub viewporter_state: ViewporterState,
     pub background_effect_state: BackgroundEffectState,
     pub xdg_foreign_state: XdgForeignState,
+    #[cfg(feature = "xx-session-management")]
+    pub session_management_state: SessionManagerState,
     pub shm_state: ShmState,
     pub output_manager_state: OutputManagerState,
     pub dmabuf_state: DmabufState,
@@ -2747,6 +2751,9 @@ impl Niri {
         let viewporter_state = ViewporterState::new::<State>(&display_handle);
         let background_effect_state = BackgroundEffectState::new::<State>(&display_handle);
         let xdg_foreign_state = XdgForeignState::new::<State>(&display_handle);
+        #[cfg(feature = "xx-session-management")]
+        let session_management_state =
+            SessionManagerState::new::<State, _>(&display_handle, client_is_unrestricted);
 
         let is_tty = matches!(backend, Backend::Tty(_));
         let gamma_control_manager_state =
@@ -2963,6 +2970,8 @@ impl Niri {
             viewporter_state,
             background_effect_state,
             xdg_foreign_state,
+            #[cfg(feature = "xx-session-management")]
+            session_management_state,
             text_input_state,
             input_method_state,
             keyboard_shortcuts_inhibit_state,

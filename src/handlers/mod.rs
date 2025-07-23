@@ -5,6 +5,7 @@ mod layer_shell;
 pub mod virtual_keyboard;
 mod xdg_shell;
 
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::Write;
 use std::os::fd::OwnedFd;
@@ -62,6 +63,7 @@ use smithay::wayland::selection::{SelectionHandler, SelectionTarget};
 use smithay::wayland::session_lock::{
     LockSurface, SessionLockHandler, SessionLockManagerState, SessionLocker,
 };
+use smithay::wayland::shell::xdg::XdgShellState;
 use smithay::wayland::text_input::TextInputActivation;
 use smithay::wayland::virtual_pointer::{VirtualPointerBackend, VirtualPointerHandler};
 use smithay::wayland::xdg_activation::{
@@ -81,7 +83,10 @@ use crate::protocols::gamma_control::{GammaControlHandler, GammaControlManagerSt
 use crate::protocols::mutter_x11_interop::MutterX11InteropHandler;
 use crate::protocols::output_management::{OutputManagementHandler, OutputManagementManagerState};
 use crate::protocols::screencopy::{Screencopy, ScreencopyHandler, ScreencopyManagerState};
+#[cfg(feature = "xx-session-management")]
+use crate::protocols::xx_session_management::{SessionManagementHandler, SessionManagerState};
 use crate::utils::{output_size, send_scale_transform};
+use crate::window::Unmapped;
 
 pub const XDG_ACTIVATION_TOKEN_TIMEOUT: Duration = Duration::from_secs(10);
 
@@ -653,6 +658,21 @@ impl ScreencopyHandler for State {
 
     fn screencopy_state(&mut self) -> &mut ScreencopyManagerState {
         &mut self.niri.screencopy_state
+    }
+}
+
+#[cfg(feature = "xx-session-management")]
+impl SessionManagementHandler for State {
+    fn session_management_state(&mut self) -> &mut SessionManagerState {
+        &mut self.niri.session_management_state
+    }
+
+    fn xdg_shell_state(&self) -> &XdgShellState {
+        &self.niri.xdg_shell_state
+    }
+
+    fn unmapped_windows(&self) -> &HashMap<WlSurface, Unmapped> {
+        &self.niri.unmapped_windows
     }
 }
 
