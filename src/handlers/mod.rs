@@ -86,9 +86,9 @@ use crate::protocols::gamma_control::{GammaControlHandler, GammaControlManagerSt
 use crate::protocols::mutter_x11_interop::MutterX11InteropHandler;
 use crate::protocols::output_management::{OutputManagementHandler, OutputManagementManagerState};
 use crate::protocols::screencopy::{Screencopy, ScreencopyHandler, ScreencopyManagerState};
-use crate::protocols::xx_session_management::{SessionId, ToplevelSessionRef};
-#[cfg(feature = "xx-session-management")]
-use crate::protocols::xx_session_management::{SessionManagementHandler, SessionManagerState};
+use crate::protocols::xx_session_management::{
+    SessionId, SessionManagementHandler, SessionManagerState, ToplevelSessionRef,
+};
 use crate::utils::{output_size, send_scale_transform};
 use crate::window::{Mapped, Unmapped};
 
@@ -665,7 +665,6 @@ impl ScreencopyHandler for State {
     }
 }
 
-#[cfg(feature = "xx-session-management")]
 impl SessionManagementHandler for State {
     fn session_management_state(&mut self) -> &mut SessionManagerState {
         &mut self.niri.session_management_state
