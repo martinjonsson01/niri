@@ -644,6 +644,17 @@ pub enum Action {
     },
     /// Focus the previous workspace.
     FocusWorkspacePrevious {},
+    /// Show a workspace on its monitor without moving the focus or the cursor.
+    ///
+    /// The workspace becomes the active one of the monitor it is on. The focused monitor and the
+    /// cursor stay where they are, so this can show a workspace on another monitor.
+    SwitchWorkspace {
+        /// Reference (index or name) of the workspace to show.
+        ///
+        /// An index refers to a workspace on the focused monitor.
+        #[cfg_attr(feature = "clap", arg())]
+        reference: WorkspaceReferenceArg,
+    },
     /// Move the focused window to the workspace below.
     MoveWindowToWorkspaceDown {
         /// Whether the focus should follow the target workspace.

@@ -1879,6 +1879,18 @@ impl State {
                 // FIXME: granular
                 self.niri.queue_redraw_all();
             }
+            Action::SwitchWorkspace(reference) => {
+                if let Some((output, index)) = self.niri.find_output_and_workspace_index(reference)
+                {
+                    let output = output.or_else(|| self.niri.layout.active_output().cloned());
+                    if let Some(output) = output {
+                        if let Some(monitor) = self.niri.layout.monitor_for_output_mut(&output) {
+                            monitor.switch_workspace(index);
+                            self.niri.queue_redraw(&output);
+                        }
+                    }
+                }
+            }
             Action::FocusWorkspacePrevious => {
                 self.niri.layout.switch_workspace_previous();
                 self.maybe_warp_cursor_to_focus();
