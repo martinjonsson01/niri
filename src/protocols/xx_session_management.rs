@@ -857,6 +857,18 @@ where
                     .map(|session_state| {
                         session_state.sessions.remove(&self.session_ref.toplevel_id)
                     });
+                // The window leaves the session too. Chrome adds each restored
+                // window again under its new name, which can be the old one.
+                for unmapped in state.unmapped_windows().values_mut() {
+                    if unmapped
+                        .session
+                        .as_ref()
+                        .is_some_and(|session| session.state.session_ref == self.session_ref)
+                    {
+                        unmapped.session = None;
+                    }
+                }
+                state.remove_session_from_mapped(self.session_ref.clone());
                 debug!("removed toplevel session `{:?}`", self.session_ref);
             }
         }
